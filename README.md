@@ -67,5 +67,6 @@ python scripts/serve_demo.py --checkpoint results/combined132/seed42/e3/checkpoi
 - 模型结果 `docs/model_notes.md`；域泛化 `docs/domain_gap_analysis.md`；项目总结（含思政）`docs/project_summary.md`
 - 相关/参考工作 `docs/RELATED_WORK.md`；验收测试 `docs/testing_report.md`；预测与演示 `docs/prediction_demo.md`
 - 外部评估收尾 `docs/external_eval_final.md`（PlantDoc 为主；exam 查重后补充）
+- 使用说明（给 B）`docs/B_usage.md`（权重传输、预测/批量/Demo 命令）
 
 > 数据、虚拟环境、模型权重、results/ 不进 Git。不得编造实验结果。
