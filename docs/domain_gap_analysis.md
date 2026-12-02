@@ -44,3 +44,8 @@ python scripts/analyze_external_results.py
 ## 6. 启示
 - 真实部署应做**域适应/去背景**，或补充真实场景训练数据；
 - 对"健康/病害"与低置信度结果应做 **OOD/不确定性提示**，避免误用（Demo 已加 OOD 拒识）。
+
+## 7. 补充：exam 外部集查重（2026-12-02）
+- B 的 exam（2,289/50 类）经 SHA-256 + dHash 查重，与训练集（PlantWild）高度重叠：Ham=0 59 张、Ham≤4 174 张、Ham≤8 282 张。
+- 去重 Ham≤4 后：exam_full Acc 0.3901 / Macro-F1 0.3021；≥92 子集 Acc 0.4233 / Macro-F1 0.4373。
+- 因此 exam 仅作"同源近似外部"补充，**跨数据集泛化主结论以 PlantDoc（2,561 张，Macro-F1≈0.326）为准**。详见 `docs/external_eval_final.md`。

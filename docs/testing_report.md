@@ -46,3 +46,8 @@
 - 已知待办（不在本次验收范围）：
   - `scripts/analyze_results.py` 在 132 布局下会把 `external_metrics.json` 误当作一个模型条目（若直接对 `results/combined132/seedN` 运行需先加过滤）；外部结果请用 `analyze_external_results.py`。
   - 自建"随手拍"带标签集量化评估未做（可选，需人工标注图片）。
+
+## 9. 外部评估收尾（2026-12-02）
+- B 的 exam（2,289/50 类）经 SHA-256+dHash 查重，与训练集同源：Ham=0 59 / ≤4 174 / ≤8 282（多为 PlantWild 训练图）。
+- 去重 Ham≤4 后：exam_full Acc 0.3901 / Macro-F1 0.3021；≥92 子集 Acc 0.4233 / Macro-F1 0.4373。
+- 指标 json 可复算一致；明细与产物见 `results/_incoming_B/exam_B_20261202/`，结论见 `docs/external_eval_final.md`。
