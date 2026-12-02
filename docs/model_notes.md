@@ -123,3 +123,8 @@ python train_132_orchestrator.py     # 或双击 run_training_132.bat
 ```
 
 数据：PlantVillage（`data/plantvillage`）+ PlantWild v2（`data/plantwild`，CC BY-NC-ND 4.0）；PlantDoc 外部（`data/plantdoc`，CC BY 4.0）。
+
+## 补充：exam 外部集查重（2026-12-02）
+- B 的 exam（2,289/50 类，cluttered）经 SHA-256 + dHash 查重，与训练集同源：Ham=0 为 59 张、Ham≤4 为 174 张、Ham≤8 为 282 张，几乎全为 `data/plantwild/*` 训练图。
+- 去重后（主口径 Ham≤4）：exam_full Acc 0.4093→**0.3901**、Macro-F1 0.3119→**0.3021**；exam_filtered(≥92) Acc 0.4420→**0.4233**、Macro-F1 0.4484→**0.4373**。
+- 结论：exam 属"同源近似外部"，**真外部泛化以 PlantDoc（Macro-F1≈0.326）为准**。详见 `docs/external_eval_final.md`。
